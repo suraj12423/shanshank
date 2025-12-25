@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Mera Bhai Shashank 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Great+Vibes&family=Merriweather:wght@300;400;700&family=Lora:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(180deg, #e0f4f9 0%, #c5e8f5 50%, #e0f4f9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* SNOWFALL */
+        .snowflake {
+            position: fixed;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes fall {
+            from { 
+                transform: translateY(-100vh) translateX(0) rotate(0deg); 
+                opacity: 0.5;
+            }
+            to { 
+                transform: translateY(100vh) translateX(25px) rotate(360deg); 
+                opacity: 0.05;
+            }
+        }
+
+        .glow-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(200, 230, 255, 0.12) 0%, transparent 50%);
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scene {
+            display: none;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            animation: scene-enter 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        @keyframes scene-enter {
+            from { 
+                opacity: 0; 
+                transform: scale(0.95) translateY(10px);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* === PREMIUM 3D GIFT BOX === */
+        .premium-gift {
+            width: 160px;
+            height: 160px;
+            margin: 30px auto;
+            cursor: pointer;
+            position: relative;
+            perspective: 1200px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+        }
+
+        .gift-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: gift-idle 3s ease-in-out infinite;
+        }
+
+        @keyframes gift-idle {
+            0%, 100% { transform: rotateY(0deg) rotateX(5deg); }
+            50% { transform: rotateY(5deg) rotateX(8deg); }
+        }
+
+        .premium-gift:hover .gift-3d {
+            transform: rotateY(10deg) rotateX(10deg) scale(1.05);
+        }
+
+        .premium-gift.opening .gift-3d {
+            animation: none;
+        }
+
+        /* BOX FACES */
+        .box-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            opacity: 0.95;
+        }
+
+        .box-front {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            transform: translateZ(80px);
+            box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2), inset 5px 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .box-back {
+            background: linear-gradient(135deg, #ff5a8f 0%, #b83d5f 100%);
+            transform: rotateY(180deg) translateZ(80px);
+            box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .box-right {
+            background: linear-gradient(135deg, #ff7cab 0%, #d9456d 100%);
+            transform: rotateY(90deg) translateZ(80px);
+            box-shadow: inset -2px -5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .box-left {
+            background: linear-gradient(135deg, #ff5a8f 0%, #c43d5a 100%);
+            transform: rotateY(-90deg) translateZ(80px);
+            box-shadow: inset 2px -5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .box-top {
+            background: linear-gradient(135deg, #ff8fb3 0%, #ff6b9d 100%);
+            transform: rotateX(90deg) translateZ(80px);
+            box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.1), inset 5px 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .box-bottom {
+            background: linear-gradient(135deg, #ff4d7d 0%, #b83d5f 100%);
+            transform: rotateX(-90deg) translateZ(80px);
+            box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* RIBBON */
+        .ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%) translateZ(81px);
+            background: linear-gradient(90deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            animation: ribbon-shimmer 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%) translateZ(81px);
+            background: linear-gradient(180deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            animation: ribbon-shimmer 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes ribbon-shimmer {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 4px rgba(255, 215, 0, 0.3)); }
+            50% { filter: brightness(1.2) drop-shadow(0 0 12px rgba(255, 215, 0, 0.6)); }
+        }
+
+        /* BOW */
+        .bow-top {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(85px);
+            font-size: 40px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+            animation: bow-bounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes bow-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0) translateZ(85px); }
+            50% { transform: translateX(-50%) translateY(-10px) translateZ(85px); }
+        }
+
+        /* GIFT LID */
+        .gift-lid {
+            position: absolute;
+            width: 90%;
+            height: 60%;
+            left: 5%;
+            top: -30%;
+            background: linear-gradient(135deg, #ff8fb3 0%, #ff6b9d 100%);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+            transform-style: preserve-3d;
+            transform-origin: center bottom;
+            animation: lid-idle 2.5s ease-in-out infinite;
+            box-shadow: inset -3px -3px 10px rgba(0, 0, 0, 0.15), inset 3px 3px 10px rgba(255, 255, 255, 0.2);
+            z-index: 8;
+        }
+
+        @keyframes lid-idle {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(-8deg); }
+        }
+
+        .premium-gift.opening .gift-lid {
+            animation: lid-open 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards !important;
+        }
+
+        @keyframes lid-open {
+            0% { transform: rotateX(0deg); opacity: 1; }
+            100% { transform: rotateX(-160deg) translateY(-30px); opacity: 0.7; }
+        }
+
+        /* CARD STYLES */
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(25px);
+            border: 1.5px solid rgba(100, 170, 197, 0.3);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 87%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 
+                0 15px 45px rgba(0, 0, 0, 0.09),
+                0 0 40px rgba(100, 170, 197, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .emoji-main {
+            animation: float-gentle 2.8s ease-in-out infinite;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3rem;
+            color: #2c5aa0;
+            margin: 10px 0 15px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: #4a4a4a;
+            line-height: 1.75;
+            margin: 14px 0;
+            font-weight: 400;
+            text-align: justify;
+            animation: text-appear 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .card-text:nth-child(3) { animation-delay: 0.08s; }
+        .card-text:nth-child(4) { animation-delay: 0.16s; }
+        .card-text:nth-child(5) { animation-delay: 0.24s; }
+        .card-text:nth-child(6) { animation-delay: 0.32s; }
+        .card-text:nth-child(7) { animation-delay: 0.4s; }
+        .card-text:nth-child(8) { animation-delay: 0.48s; }
+        .card-text:nth-child(9) { animation-delay: 0.56s; }
+        .card-text:nth-child(10) { animation-delay: 0.64s; }
+
+        @keyframes text-appear {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 107, 157, 0.35);
+        }
+
+        .emoji-inline {
+            display: inline-block;
+            animation: emoji-beat 1.2s ease-in-out infinite;
+            margin: 0 3px;
+        }
+
+        @keyframes emoji-beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+
+        .love-line {
+            font-size: 1.2rem;
+            color: #ff6b9d;
+            font-weight: 700;
+            margin: 22px 0 16px;
+            letter-spacing: 2px;
+            animation: love-bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes love-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .forever-line {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: #2c5aa0;
+            margin: 18px 0 20px;
+            animation: fade-in-slow 1s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fade-in-slow {
+            to { opacity: 1; }
+        }
+
+        /* BUTTONS */
+        .btn-group {
+            margin-top: 18px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            box-shadow: 0 6px 18px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 107, 157, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.85);
+            color: #ff6b9d;
+            border: 1.5px solid #ff6b9d;
+            box-shadow: 0 3px 10px rgba(255, 107, 157, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 107, 157, 0.08);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.25);
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.5rem;
+        }
+
+        @keyframes confetti-fall {
+            to { 
+                transform: translateY(100vh) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(100, 170, 197, 0.08);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 170, 197, 0.35);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 170, 197, 0.55);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 26px 16px;
+                max-width: 92%;
+                border-radius: 20px;
+            }
+            .card-title { font-size: 1.1rem; }
+            .card-text { font-size: 0.9rem; line-height: 1.65; }
+            .btn { padding: 8px 14px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop style="display:none;">
+        <source src="https://res.cloudinary.com/dzui3uv41/video/upload/v1766597223/Kali_Uchis_-_All_I_Can_Say_p9bejx.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="snow-container"></div>
+    <div class="glow-bg"></div>
+
+    <div class="card-container">
+
+        <!-- PAGE 1 -->
+        <div class="scene active">
+            <div class="card">
+                <div class="emoji-main">🫂</div>
+                <h1 class="card-title">Mera Asli Bhai Shashank</h1>
+                <p class="card-text">
+                    Shashank, tu mera bhai hai. Real mein mera bhai. Kuch special bolna tha jo normal chat se alag hai. 💝
+                </p>
+                <p class="card-text">
+                    Isliye ye chhota sa surprise bana diya tere liye. Ab dekh, inside kya ho gaya! 🌙✨
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextScene()">Chal Dekh →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: GIFT -->
+        <div class="scene">
+            <div class="card">
+                <h1 class="card-title">Gift Nahi, Tu Hi Gift Hai 🎁</h1>
+
+                <!-- PREMIUM 3D GIFT BOX -->
+                <div class="premium-gift" id="gift" onclick="openGift()">
+                    <div class="gift-3d">
+                        <div class="box-face box-front"></div>
+                        <div class="box-face box-back"></div>
+                        <div class="box-face box-right"></div>
+                        <div class="box-face box-left"></div>
+                        <div class="box-face box-top"></div>
+                        <div class="box-face box-bottom"></div>
+
+                        <div class="ribbon-horizontal"></div>
+                        <div class="ribbon-vertical"></div>
+                        <div class="bow-top">🎀</div>
+                        <div class="gift-lid"></div>
+                    </div>
+                </div>
+
+                <p class="card-text">
+                    Isko tap kar... inside se jo nikle, vo tere liye hi likha tha main. Mera bhai. 🎁✨
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevScene()">← Peeche</button>
+                    <button class="btn btn-primary" onclick="openGift()">Open Kar 🎁</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="scene">
+            <div class="card">
+                <div class="emoji-main">💙</div>
+                <h1 class="card-title">Tu Mere Liye Special Hai</h1>
+
+                <p class="card-text">
+                    Shashank, tum sirf dost nahi, <span class="highlight">mere asli bhai ho</span>. Real mein har scene pe tu side pe khada tha, bina kisi fake ke, bas pure dil se. 🤝
+                </p>
+                <p class="card-text">
+                    Teri jaisa brother milna ke baad pata chala ki luck kya hota hai. 💫
+                </p>
+                <p class="card-text">
+                    Tu unique hai, tu cool hai, thoda pagal bhi hai 😂. Aur exactly yahi to hai jo tujhe... tu banata hai. 👑
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevScene()">← Peeche</button>
+                    <button class="btn btn-primary" onclick="nextScene()">Aage →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="scene">
+            <div class="card">
+                <div class="emoji-main">🤍</div>
+                <h1 class="card-title">Bhai, Mujhe Maafi De</h1>
+
+                <p class="card-text">
+                    Kabhi kabhi maine overreact kar diya, attitude dikhaya, ya kuch useless baatein bol di. 🥺
+                </p>
+                <p class="card-text">
+                    <span class="highlight">Dil se sorry bhai</span> 💔. Sach kahu to, intention kabhi bura nahi tha. Bas dimag ka circuit hata tha kabhi kabhi.
+                </p>
+                <p class="card-text">
+                    Ab se main promise karta hu, main wo bhai ban jaaunga jo tu deserve karta hai. Jo sunne wala, support karne wala, aur hamesha tere saath khada rahne wala. 📲
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevScene()">← Peeche</button>
+                    <button class="btn btn-primary" onclick="nextScene()">Dil Kholun →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5 - MAIN LETTER -->
+        <div class="scene">
+            <div class="card">
+                <div class="emoji-main">💌</div>
+                <h1 class="card-title">Dil Se Tere Liye 💝</h1>
+
+                <p class="card-text">
+                    Shashank, <span class="highlight">tu sirf dost nahi, mera asli bhai hai</span> 🤝💙. Har scene, har phase pe tu hi wo banda tha jo real mein mere sath khada raha, bina show off, bas pure dil se support kiya. 💫🫂
+                </p>
+
+                <p class="card-text">
+                    Kabhi kabhi maine overreact kar diya, attitude dikhaya, ya useless baatein bol di. <span class="highlight">Tere se dil se sorry hoon bhai</span> 🥺💔. Sach kahu to, intention kabhi bura nahi tha. Bas kabhi kabhi dimag ka circuit off ho jaata tha.
+                </p>
+
+                <p class="card-text">
+                    Tu waise hi reh, <span class="highlight">mast, cool, thoda pagal, bilkul alag</span> 😂✨. Main ab se promise karata hun, <span class="highlight">main hamesha tera asli bhai rahunga</span> - jo sune, jo support kare, jo hamesha tere sath khada rahe. 📲💖
+                </p>
+
+                <p class="card-text">
+                    Life mein log aate jaate rahenging, par <span class="highlight">ye brotherhood permanent hai</span> 💯. Chahe alag city mein raho, chahe routines alag ho, tu mere liye hamesha <span class="highlight">"mera asli bhai"</span> hi rahega. Ye pakka promise hai. 🤞🫂
+                </p>
+
+                <p class="card-text">
+                    Jab bhi feel hone lage ki sab fake hai ya sab against hai, bas yaad kar - <span class="highlight">ek banda to hamesha genuine rahega</span>, aur vo main hoon. Hamesha. 🔐❤️
+                </p>
+
+                <p class="love-line">
+                    Love you bhai, <span class="emoji-inline">🫂</span> forever brothers, forever <span class="emoji-inline">💝</span>
+                </p>
+
+                <p class="forever-line">
+                    Forever Tera Bhai 🎀
+                </p>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevScene()">← Peeche</button>
+                    <button class="btn btn-primary" onclick="celebrate()">Celebrate Hain 🎉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScene = 0;
+        const totalScenes = 5;
+
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄️', '❅', '❆', '✨'];
+
+            for (let i = 0; i < 45; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.animationDuration = (Math.random() * 12 + 18) + 's';
+                flake.style.animationDelay = Math.random() * 8 + 's';
+                flake.style.fontSize = (Math.random() * 0.8 + 0.7) + 'rem';
+                flake.style.opacity = Math.random() * 0.3 + 0.25;
+                container.appendChild(flake);
+            }
+        }
+
+        function updateScene() {
+            document.querySelectorAll('.scene').forEach((scene, i) => {
+                scene.classList.toggle('active', i === currentScene);
+            });
+        }
+
+        function nextScene() {
+            if (currentScene < totalScenes - 1) {
+                currentScene++;
+                updateScene();
+            }
+        }
+
+        function prevScene() {
+            if (currentScene > 0) {
+                currentScene--;
+                updateScene();
+            }
+        }
+
+        function openGift() {
+            const gift = document.getElementById('gift');
+            gift.classList.add('opening');
+            celebrate();
+            setTimeout(() => {
+                gift.classList.remove('opening');
+                nextScene();
+            }, 1300);
+        }
+
+        function celebrate() {
+            const emojis = ['❤️', '💕', '✨', '🎁', '💖', '🌟', '💐', '🎀', '🫂', '💝'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 35 + '%';
+                confetti.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+                confetti.style.animation = `confetti-fall ${Math.random() * 2.5 + 2}s ease-in forwards`;
+
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4500);
+            }
+        }
+
+        // AUTO-PLAY MUSIC
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.35;
+
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log('Click to play');
+                });
+            }
+        });
+
+        // FALLBACK: Play on first click
+        document.addEventListener('click', function() {
+            const audio = document.getElementById('bgMusic');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+
+        createSnowflakes();
+    </script>
+</body>
+</html>
